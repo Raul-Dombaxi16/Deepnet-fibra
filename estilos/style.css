@@ -209,11 +209,14 @@ button {
 ========================================= */
 
 .hero {
-    position: relative;
     display: flex;
     align-items: center;
     min-height: 570px;
     overflow: hidden;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+
     color: var(--white);
     background-color: var(--bg-dark);
     background-image:
@@ -223,20 +226,40 @@ button {
             rgb(4 15 29 / 88%) 42%,
             rgb(4 15 29 / 20%) 100%
         ),
-        url("https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1800&q=85");
+        url("../public/assets/Marker1.avif");
+
     background-size: cover;
     background-position: center;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(25px) scale(0.96);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        visibility 1s ease;
 }
 
+.hero.ative {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+}
 .hero-content {
     position: relative;
     z-index: 1;
-    padding-block: 80px;
+    padding-block: 60px;
 }
 
 .hero-text {
     max-width: 650px;
-}
+} 
 
 .eyebrow {
     display: inline-block;
@@ -295,6 +318,355 @@ button {
 .hero-features i {
     color: var(--blue);
     font-size: 17px;
+}
+
+/* Secao segunbo hero */
+
+/* SEGUNDO HERO — DEEPNET */
+
+.deepnet-showcase {
+    --deep-blue: #087df0;
+    --deep-cyan: #36cfff;
+
+    width: 100%;
+    max-height: 620px;
+    padding: 100px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3, 10, 25, .97) 0%,
+            rgba(3, 15, 36, .91) 20%,
+            rgba(3, 18, 43, .65) 80%
+        ),
+        url("../public/assets/image.png");
+
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    border-top: 1px solid rgba(70, 160, 255, .18);
+}
+
+/* ILUMINAÇÃO AMBIENTE */
+
+.deepnet-showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 78% 45%,
+            rgba(0, 132, 255, .25),
+            transparent 35%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(2, 8, 20, .35),
+            transparent 50%
+        );
+}
+
+/* CONTEÚDO */
+
+.deepnet-showcase-content {
+    width: 50%;
+    max-width: 550px;
+    position: relative;
+    z-index: 2;
+}
+
+.deepnet-showcase-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+
+    color: #8bd9ff;
+    background: rgba(12, 111, 211, .12);
+    border: 1px solid rgba(70, 174, 255, .3);
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    backdrop-filter: blur(12px);
+    margin-bottom: 30px;
+}
+
+.deepnet-showcase-label i {
+    color: var(--deep-cyan);
+}
+
+.deepnet-showcase-content h2 {
+    color: #fff;
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.06;
+    letter-spacing: -3px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.deepnet-showcase-content h2 span {
+    display: block;
+
+    background: linear-gradient(
+        90deg,
+        #fff,
+        #48baff,
+        #087df0
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.deepnet-showcase-content > p {
+    max-width: 550px;
+    color: #b8c9df;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* INFORMAÇÕES */
+
+.deepnet-showcase-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 38px 0;
+}
+
+.deepnet-info-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.deepnet-info-item > i {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+
+    color: #5ccaff;
+    font-size: 19px;
+
+    background: rgba(11, 120, 235, .13);
+    border: 1px solid rgba(65, 169, 255, .2);
+    border-radius: 14px;
+}
+
+.deepnet-info-item h3 {
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.deepnet-info-item span {
+    color: #91a9c5;
+    font-size: 10px;
+}
+
+/* BOTÃO */
+
+.deepnet-showcase-btn {
+    gap: 14px;
+    padding: 12px 17px;
+
+    color: #fff;
+    background: linear-gradient(110deg, #087df0, #0754c9);
+    border: 1px solid rgba(115, 194, 255, .4);
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+
+    box-shadow: 0 8px 30px rgba(0, 106, 255, .2);
+    transition: .35s ease;
+}
+
+.deepnet-showcase-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 119, 255, .35);
+    background: linear-gradient(110deg, #2098ff, #0870e9);
+}
+
+.deepnet-showcase-btn i {
+    transition: transform .3s ease;
+}
+
+.deepnet-showcase-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* IMAGEM EM DESTAQUE */
+
+.deepnet-showcase-visual {
+    width: 47%;
+    max-width: 620px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.deepnet-showcase-visual img {
+    width: 110%;
+    height: auto;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 20px 50px rgba(0, 90, 255, .3))
+        saturate(1.15);
+}
+
+/* CARTÃO FLUTUANTE */
+
+.deepnet-floating-card {
+    position: absolute;
+    bottom: 8%;
+    left: -5%;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+
+    background: rgba(8, 25, 49, .72);
+    border: 1px solid rgba(105, 188, 255, .25);
+    border-radius: 14px;
+
+    backdrop-filter: blur(20px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .3);
+}
+
+.deepnet-floating-card > i {
+    color: #48c4ff;
+    font-size: 25px;
+}
+
+.deepnet-floating-card strong,
+.deepnet-floating-card span {
+    display: block;
+}
+
+.deepnet-floating-card strong {
+    color: #fff;
+    font-size: 12px;
+}
+
+.deepnet-floating-card span {
+    color: #91a9c5;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* TABLETS */
+
+@media (max-width: 950px) {
+    .deepnet-showcase {
+        padding: 85px 5%;
+        gap: 20px;
+    }
+
+    .deepnet-showcase-content {
+        width: 55%;
+    }
+
+    .deepnet-showcase-visual {
+        width: 45%;
+    }
+
+    .deepnet-showcase-content h2 {
+        font-size: 50px;
+    }
+
+    .deepnet-showcase-info {
+        gap: 18px;
+    }
+
+    .deepnet-floating-card {
+        left: -10%;
+    }
+}
+
+/* TELEMÓVEIS */
+
+@media (max-width: 700px) {
+    .deepnet-showcase {
+        min-height: auto;
+        padding: 75px 6% 85px;
+        flex-direction: column;
+        align-items: flex-start;
+        background-attachment: scroll;
+        background-position: 65% center;
+    }
+
+    .deepnet-showcase-content,
+    .deepnet-showcase-visual {
+        width: 100%;
+    }
+
+    .deepnet-showcase-content h2 {
+        font-size: clamp(40px, 11vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    .deepnet-showcase-content > p {
+        font-size: 14px;
+    }
+
+    .deepnet-showcase-visual {
+        margin-top: 25px;
+    }
+
+    .deepnet-showcase-visual img {
+        width: 105%;
+    }
+
+    .deepnet-floating-card {
+        left: 0;
+        bottom: 5%;
+    }
+
+    .deepnet-showcase-info {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .deepnet-showcase {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .deepnet-showcase-content h2 {
+        font-size: 39px;
+    }
+
+    .deepnet-showcase-btn {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .deepnet-floating-card {
+        padding: 13px;
+    }
 }
 
 
@@ -945,10 +1317,9 @@ button {
 .footer-contact {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: var(--green);
-    font-size: 13px;
-    font-weight: 700;
+    gap:6px;
+    font-size: 16px;
+    font-weight: 800;
 }
 
 /* Parte inferior */
